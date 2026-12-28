@@ -209,7 +209,7 @@ export function makeWorld(THREE, { tex = {} } = {}) {
       const f = s.turn || 0; table.rotation.y = -f * TAU / 6;
       disc.rotation.z = 0;
       const cz = narrow ? 21.5 : 11.6; camera.position.set(0, narrow ? 3.6 : 2.25, cz); camera.lookAt(0, narrow ? -.75 : .95, 0); camera.rotateY(mx * -.025); camera.rotateX(my * .015);
-      made.forEach((o, i) => { let d = Math.abs(((f - i) % 6 + 9) % 6 - 3); const near = clamp(1 - d), g = o.children[0]; o.scale.setScalar(.62 + .5 * ease(near)); g.position.y = ease(near) * (.16 + Math.sin(t * 1.4) * .05); g.rotation.y = near * (Math.sin(t * .7) * .28 + mx * .35); });
+      made.forEach((o, i) => { let d = Math.abs((((f - i) % 6) + 9) % 6 - 3); const near = clamp(1 - d), g = o.children[0]; o.scale.setScalar(.62 + .5 * ease(near)); g.position.y = ease(near) * (.16 + Math.sin(t * 1.4) * .05); g.rotation.y = near * (Math.sin(t * .7) * .28 + mx * .35); });
       const N = madeN, q = Math.sin(t * 2.2); N[0].arm[0].rotation.z = .1 + .34 * Math.abs(Math.sin(t * 1.3)); const cut = .2 + .16 * q; N[1].cutA[0].rotation.z = -cut; N[1].cutB[0].rotation.z = cut; N[2].mag[0].position.x = .42 + Math.sin(t) * .28;
       N[3].bob.forEach((b, i) => b.position.y = [1.75, .75, 1.25][i] + Math.sin(t * 1.8 + i * 2) * .1); N[4].bob[0].rotation.z = -.5 + Math.sin(t * 2) * .12; N[4].pop.forEach((b, i) => b.position.z = .17 + .07 * Math.max(0, Math.sin(t * 2.4 - i * .5)));
       N[5].gear[0].rotation.z = t * .8; N[5].gearB[0].rotation.z = -t * 1.1; N[5].nod[0].rotation.set(Math.sin(t * 1.1) * .06, Math.sin(t * .8) * .25, 0); const blink = Math.sin(t * 1.7) > .985 ? .1 : 1; N[5].eye.forEach(e => e.scale.y = blink);

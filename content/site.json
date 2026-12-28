@@ -1,0 +1,670 @@
+{
+ "schema": 1,
+ "seo": {
+  "title": "Mazahar — AI Video Production & Content Strategy Consultant",
+  "description": "AI-powered video production, video editing, YouTube SEO and Facebook Page growth for creators and brands targeting US audiences. 12+ years of freelance experience.",
+  "shareText": "AI video production and content strategy that grows YouTube channels and Facebook Pages — built for US audiences.",
+  "shareImage": {
+   "src": "/og-image.jpg",
+   "w": 1200,
+   "h": 630,
+   "alt": ""
+  },
+  "url": "https://mazahar.vercel.app/"
+ },
+ "brand": {
+  "name": "Mazahar"
+ },
+ "contact": {
+  "email": "mamadamkoto@gmail.com",
+  "facebook": "https://www.facebook.com/mazahar007",
+  "facebookLabel": "facebook.com/mazahar007",
+  "links": []
+ },
+ "hero": {
+  "title": "AI video that grows channels, not just views.",
+  "subtitle": "AI Video Production & Content Strategy Consultant",
+  "button": "Get a free quote",
+  "photo": {
+   "src": "assets/mazahar-cutout.webp",
+   "w": 596,
+   "h": 1096,
+   "alt": ""
+  },
+  "audio": {
+   "src": "assets/ai-video.mp3"
+  },
+  "audioButton": "Hear the headline"
+ },
+ "showreel": {
+  "nav": "Showreel",
+  "title": "Ideas into motion. Stories into growth.",
+  "text": "I'm **Mazahar**. I help creators and brands grow YouTube channels and Facebook Pages with strategic content, professional editing, SEO and US audience targeting. Here are 26 seconds of my style: AI-powered production, cinematic editing and motion graphics.",
+  "video": {
+   "src": "assets/mazahar-showreel-26s.mp4"
+  },
+  "poster": {
+   "src": "assets/reel-poster.webp",
+   "w": 1280,
+   "h": 720
+  }
+ },
+ "services": {
+  "nav": "Services",
+  "title": "Everything your channel needs to grow",
+  "items": [
+   {
+    "id": "i1",
+    "title": "AI Video Production",
+    "text": "Cinematic and motion-graphics videos made with AI workflows. Faster turnaround without losing the premium feel.",
+    "points": [
+     "AI-assisted concepts & scripts",
+     "Motion graphics & kinetic type",
+     "Shorts, Reels & long-form"
+    ],
+    "word": "Create",
+    "color": "#ffb52e",
+    "model": 1
+   },
+   {
+    "id": "i2",
+    "title": "Video Editing",
+    "text": "Clean, professional edits with smooth transitions, sound design, captions and pacing built for retention.",
+    "points": [
+     "Retention-first pacing",
+     "Captions, SFX & music",
+     "Thumbnails & end screens"
+    ],
+    "word": "Edit",
+    "color": "#2fd0b4",
+    "model": 2
+   },
+   {
+    "id": "i3",
+    "title": "YouTube SEO & Growth",
+    "text": "Titles, descriptions, tags and packaging engineered to rank, get clicked, and reach US viewers.",
+    "points": [
+     "Keyword & competitor research",
+     "Title + thumbnail strategy",
+     "Channel optimization"
+    ],
+    "word": "Rank",
+    "color": "#ff8fb3",
+    "model": 3
+   },
+   {
+    "id": "i4",
+    "title": "Facebook Page Growth",
+    "text": "Build and grow a Facebook Page that converts, with content pillars, posting rhythm and audience targeting.",
+    "points": [
+     "Page setup & branding",
+     "Content pillars & calendar",
+     "US audience targeting"
+    ],
+    "word": "Grow",
+    "color": "#ffe0b5",
+    "model": 4
+   },
+   {
+    "id": "i5",
+    "title": "Content Strategy",
+    "text": "A clear 30–90 day plan: what to post, why, and how it leads to subscribers, leads or sales.",
+    "points": [
+     "Niche & positioning",
+     "30–90 day roadmap",
+     "Monetization planning"
+    ],
+    "word": "Plan",
+    "color": "#8aa2ff",
+    "model": 5
+   },
+   {
+    "id": "i6",
+    "title": "AI Tools & Automation",
+    "text": "Systems that save hours every week. Idea, script, title, thumbnail brief and schedule, streamlined.",
+    "points": [
+     "AI workflow setup",
+     "Content pipeline systems",
+     "Tool stack consulting"
+    ],
+    "word": "Automate",
+    "color": "#c3e63c",
+    "model": 6
+   }
+  ]
+ },
+ "work": {
+  "nav": "Work",
+  "title": "Real videos, on real channels",
+  "text": "These run on American Car Saga and American Garage Gold, the two US car channels I own and produce. Press play and watch them here.",
+  "shortsTitle": "Shorts",
+  "shortsText": "One car, one fact, told upright for the phone.",
+  "items": [
+   {
+    "id": "i7",
+    "kind": "long",
+    "url": "https://www.youtube.com/watch?v=O5JYcPZB7dc",
+    "title": "Chevy Hid Its 409 in a Family Wagon Rarer Than a Hemi ‘Cuda",
+    "channel": "American Car Saga",
+    "length": "21:19",
+    "image": {
+     "src": "assets/video-409-wagon.webp",
+     "w": 1200,
+     "h": 675,
+     "alt": "Thumbnail: Only 82, 409 wagons, collectors ignore it. A black 1965 Chevrolet Impala wagon."
+    }
+   },
+   {
+    "id": "i8",
+    "kind": "long",
+    "url": "https://www.youtube.com/watch?v=FTvHg4cPr3c",
+    "title": "This Chevelle Hid a Big Block From the Insurance Company",
+    "channel": "American Car Saga",
+    "length": "16:30",
+    "image": {
+     "src": "assets/video-chevelle-286.webp",
+     "w": 1200,
+     "h": 675,
+     "alt": "Thumbnail: 286 is wrong, the auction card lied. A red Heavy Chevy Chevelle."
+    }
+   },
+   {
+    "id": "i9",
+    "kind": "long",
+    "url": "https://www.youtube.com/watch?v=gWx283SpwaU",
+    "title": "Dodge Deleted the Hubcaps and Hid a 440 Under This Hood",
+    "channel": "American Garage Gold",
+    "length": "7:59",
+    "image": {
+     "src": "assets/video-dodge-440.webp",
+     "w": 1200,
+     "h": 675,
+     "alt": "Thumbnail: 440, no hinges. An orange Dodge with its lift-off hood raised."
+    }
+   },
+   {
+    "id": "i10",
+    "kind": "short",
+    "url": "https://www.youtube.com/shorts/m1qekTZ4OVo",
+    "title": "This Plymouth Is RARER Than a Hemi 'Cuda (Nobody Knows It Exists)",
+    "channel": "American Garage Gold",
+    "image": {
+     "src": "assets/short-rarer-than-cuda.webp",
+     "w": 560,
+     "h": 840,
+     "alt": "Thumbnail: Rarer than ’Cuda. A red 1970 Plymouth Sport Fury GT."
+    }
+   },
+   {
+    "id": "i11",
+    "kind": "short",
+    "url": "https://www.youtube.com/shorts/GeyoHQSSVsA",
+    "title": "859 Built — The Engine Was Never Meant for This Car",
+    "channel": "American Garage Gold",
+    "image": {
+     "src": "assets/short-boss-429.webp",
+     "w": 560,
+     "h": 840,
+     "alt": "Thumbnail: Only 859 built, never raced once. A dark red Boss 429 Mustang."
+    }
+   },
+   {
+    "id": "i12",
+    "kind": "short",
+    "url": "https://www.youtube.com/shorts/U2EulfwCeZ4",
+    "title": "This Family Car Beat the Corvette — Just Once",
+    "channel": "American Garage Gold",
+    "image": {
+     "src": "assets/short-chevelle.webp",
+     "w": 560,
+     "h": 840,
+     "alt": "Thumbnail: Beat the Corvette. A red Chevelle SS convertible with white stripes."
+    }
+   }
+  ]
+ },
+ "channels": {
+  "nav": "",
+  "title": "My own channels",
+  "text": "I run these myself, for viewers in the United States.",
+  "items": [
+   {
+    "id": "i13",
+    "name": "American Car Saga",
+    "handle": "@americancarsaga",
+    "url": "https://www.youtube.com/@americancarsaga",
+    "text": "Faceless documentaries on classic American muscle cars. Recent films run 16 to 21 minutes.",
+    "button": "Open the channel",
+    "image": {
+     "src": "assets/channel-american-car-saga.webp",
+     "w": 400,
+     "h": 400,
+     "alt": ""
+    }
+   },
+   {
+    "id": "i14",
+    "name": "American Garage Gold",
+    "handle": "@AmericanGarageGold",
+    "url": "https://www.youtube.com/@AmericanGarageGold",
+    "text": "Rare cars, auction results and what collectors pay, told in Shorts and in videos of about eight minutes.",
+    "button": "Open the channel",
+    "image": {
+     "src": "assets/channel-american-garage-gold.webp",
+     "w": 400,
+     "h": 400,
+     "alt": ""
+    }
+   }
+  ]
+ },
+ "story": {
+  "nav": "",
+  "title": "How one video was made",
+  "text": "From a number on a page to a 21-minute film on American Car Saga, published October 10, 2026.",
+  "url": "https://www.youtube.com/watch?v=O5JYcPZB7dc",
+  "videoTitle": "Chevy Hid Its 409 in a Family Wagon Rarer Than a Hemi ‘Cuda",
+  "button": "Watch it on YouTube",
+  "length": "21:19",
+  "chaptersTitle": "The finished cut, to scale",
+  "chapters": [
+   {
+    "id": "i15",
+    "at": "0:00",
+    "title": "The Wagon That Waited Forty-Two Years"
+   },
+   {
+    "id": "i16",
+    "at": "1:23",
+    "title": "Five Build Sheets and Still No Buyers"
+   },
+   {
+    "id": "i17",
+    "at": "4:08",
+    "title": "A Million Impalas and Eighty-Two of These"
+   },
+   {
+    "id": "i18",
+    "at": "7:01",
+    "title": "The Engine Chevrolet Was Already Burying"
+   },
+   {
+    "id": "i19",
+    "at": "10:06",
+    "title": "Four Hundred Horses and No Cold Air"
+   },
+   {
+    "id": "i20",
+    "at": "13:16",
+    "title": "The Number Nobody Has Ever Broken Down"
+   },
+   {
+    "id": "i21",
+    "at": "16:36",
+    "title": "Why the Market Still Won’t Pay for It"
+   },
+   {
+    "id": "i22",
+    "at": "19:51",
+    "title": "The Wagon in the Barn"
+   }
+  ],
+  "items": [
+   {
+    "id": "i23",
+    "label": "Idea",
+    "title": "Find the fact that sounds wrong",
+    "text": "Chevrolet sold more than a million Impalas for 1965. Collectors count only 82 as station wagons with the 409 engine, fewer than the famous 1970 Hemi ’Cuda, and still nobody pays up for one. That contradiction is the whole video.",
+    "quote": ""
+   },
+   {
+    "id": "i24",
+    "label": "Script",
+    "title": "Open on the number, then make it a question",
+    "text": "By 1:22 the viewer has the car, the engine, a barn, a sale under $30,000 and a question the rest of the film has to answer. Scripts go through three passes: narration, hook, then shot list.",
+    "quote": "82. That is the number collectors attached to this car, and it hides more than it tells."
+   },
+   {
+    "id": "i25",
+    "label": "Edit",
+    "title": "Eight chapters, each with its own hook",
+    "text": "No presenter. A narrator carries it, and no chapter runs longer than 3 minutes 20 seconds before the next question opens.",
+    "quote": ""
+   },
+   {
+    "id": "i26",
+    "label": "Package",
+    "title": "Title and thumbnail do different jobs",
+    "text": "The thumbnail gives the number: ONLY 82. The title gives the rivalry: a family wagon against a Hemi ’Cuda. The description names the car, its first owner, the dealer and the auction, and says what the figure of 82 does not prove.",
+    "quote": ""
+   },
+   {
+    "id": "i27",
+    "label": "Result",
+    "title": "A finished film, and people telling their own stories",
+    "text": "It went out as one 21:19 video with eight chapters. It closes by asking what was under the hood of your family’s wagon, and viewers wrote back about the 409s and big wagons they remember.",
+    "quote": ""
+   }
+  ]
+ },
+ "formats": {
+  "nav": "",
+  "title": "What I can make for you",
+  "text": "Six production directions for creators and brands, each one shaped around your niche, audience and goals.",
+  "items": [
+   {
+    "id": "i28",
+    "tag": "YouTube, long-form",
+    "title": "Creator Long-Form Videos",
+    "text": "Retention-first edits with chapters, captions and purposeful pacing.",
+    "includes": "story edit, motion titles, audio polish, captions and platform-ready delivery.",
+    "platform": "YouTube",
+    "service": "Video Editing",
+    "button": "Get a quote for this",
+    "image": {
+     "src": "assets/work-longform-v2.webp",
+     "w": 1200,
+     "h": 800,
+     "alt": "Editing suite with a video timeline and colour wheels on screen"
+    }
+   },
+   {
+    "id": "i29",
+    "tag": "Facebook, page growth",
+    "title": "Facebook Page Build-Out",
+    "text": "Brand system, content pillars and a repeatable publishing rhythm.",
+    "includes": "page direction, visual language, recurring formats and content calendar structure.",
+    "platform": "Facebook Page",
+    "service": "Facebook Page Growth",
+    "button": "Get a quote for this",
+    "image": {
+     "src": "assets/work-facebook-v2.webp",
+     "w": 1200,
+     "h": 800,
+     "alt": "Camera, ring light and softbox set up in a studio"
+    }
+   },
+   {
+    "id": "i30",
+    "tag": "Shorts and Reels, daily",
+    "title": "Shorts & Reels System",
+    "text": "Hook-led vertical cuts with text, captions and sound design.",
+    "includes": "repeatable hook template, kinetic captions, pattern interrupts and platform exports.",
+    "platform": "Shorts / Reels / TikTok",
+    "service": "Video Editing",
+    "button": "Get a quote for this",
+    "image": {
+     "src": "assets/work-shorts-v2.webp",
+     "w": 960,
+     "h": 640,
+     "alt": "Frame from the showreel: a video card jumping out of a scrolling phone feed"
+    }
+   },
+   {
+    "id": "i31",
+    "tag": "Faceless YouTube",
+    "title": "Faceless AI Channels",
+    "text": "AI-assisted visuals, narration and motion-led storytelling.",
+    "includes": "format design, scene plan, asset workflow, edit and consistent channel packaging.",
+    "platform": "YouTube",
+    "service": "AI Video Production",
+    "button": "Get a quote for this",
+    "image": {
+     "src": "assets/work-faceless-v2.webp",
+     "w": 1000,
+     "h": 1360,
+     "alt": "Colour and sound graphic with flowing waveforms"
+    }
+   },
+   {
+    "id": "i32",
+    "tag": "Personal brand, clips",
+    "title": "Personal Brand Clips",
+    "text": "Confident, clean edits that turn your expertise into clear moments.",
+    "includes": "selects, branded framing, punch-in rhythm, captions and a cohesive clip series.",
+    "platform": "Shorts / Reels / TikTok",
+    "service": "Video Editing",
+    "button": "Get a quote for this",
+    "image": {
+     "src": "assets/work-personal-v2.webp",
+     "w": 1200,
+     "h": 800,
+     "alt": "Mazahar standing at the beach"
+    }
+   },
+   {
+    "id": "i33",
+    "tag": "Business, lead content",
+    "title": "Coach & Business Videos",
+    "text": "Talking-head and promo edits built for trust and clarity.",
+    "includes": "message shaping, clean visual pacing, branded motion and call-to-action delivery.",
+    "platform": "Not sure yet — need advice",
+    "service": "Video Editing",
+    "button": "Get a quote for this",
+    "image": {
+     "src": "assets/work-business-v2.webp",
+     "w": 700,
+     "h": 952,
+     "alt": "Cinema camera on a tripod on a film set"
+    }
+   }
+  ]
+ },
+ "process": {
+  "nav": "Process",
+  "title": "A simple process, no guesswork",
+  "text": "Strategy first, then production. You always know what's happening and why.",
+  "items": [
+   {
+    "id": "i34",
+    "word": "Discover",
+    "title": "Discover",
+    "text": "We clarify your niche, audience (especially US), goals, and what success looks like in 90 days.",
+    "image": {
+     "src": "assets/step-discover.webp",
+     "w": 800,
+     "h": 600,
+     "alt": "Shot list notebook beside camera gear"
+    }
+   },
+   {
+    "id": "i35",
+    "word": "Strategy",
+    "title": "Strategy",
+    "text": "Content pillars, hooks, titles and a posting roadmap, before we edit a single frame.",
+    "image": {
+     "src": "assets/step-strategy.webp",
+     "w": 800,
+     "h": 600,
+     "alt": "Blank storyboard cards laid out on a desk"
+    }
+   },
+   {
+    "id": "i36",
+    "word": "Produce",
+    "title": "Produce",
+    "text": "AI plus professional editing: motion graphics, captions, SFX and thumbnails, with smooth revisions.",
+    "image": {
+     "src": "assets/step-produce.webp",
+     "w": 800,
+     "h": 600,
+     "alt": "Three-screen edit suite"
+    }
+   },
+   {
+    "id": "i37",
+    "word": "Grow",
+    "title": "Grow & optimize",
+    "text": "Publish with SEO, track retention and CTR, and double down on what works. Monetization next.",
+    "image": {
+     "src": "assets/step-grow.webp",
+     "w": 800,
+     "h": 600,
+     "alt": "Showreel frame with a rising chart and a map of the United States"
+    }
+   }
+  ]
+ },
+ "about": {
+  "nav": "About",
+  "title": "12+ years freelancing. Now all-in on video.",
+  "text": "I'm a Video Editor, AI Expert, Content Creator and Digital Content Consultant. For more than 12 years I've worked on Fiverr, Upwork and with many direct clients. Today I focus entirely on video content, combining AI tools, sharp editing and proven growth strategy.\n\nMy specialty is helping creators reach US audiences: the hooks, titles, pacing and SEO that US viewers actually click and watch, and the monetization path behind it.",
+  "skills": [
+   "AI Video Production",
+   "Video Editing",
+   "AI Content Creation",
+   "YouTube SEO",
+   "Content Strategy",
+   "Social Media Growth",
+   "AI Tools & Automation",
+   "Digital Consulting"
+  ],
+  "image": {
+   "src": "assets/about-portrait.webp",
+   "w": 680,
+   "h": 1056,
+   "alt": "Mazahar standing on a hillside path among green trees"
+  },
+  "facebookButton": "Connect on Facebook",
+  "emailButton": "Email me"
+ },
+ "packages": {
+  "nav": "Packages",
+  "title": "Pick a starting point",
+  "items": [
+   {
+    "id": "i38",
+    "tab": "Launch",
+    "title": "Launch",
+    "badge": "",
+    "text": "For new channels & pages that need a strong foundation.",
+    "points": [
+     "**4 videos a month, with editing + captions**",
+     "Channel / Page setup & branding",
+     "Niche & content pillar plan",
+     "Titles & basic SEO for each video",
+     "Posting schedule"
+    ],
+    "word": "4",
+    "volume": "1–4",
+    "button": "Choose Launch",
+    "pile": 1
+   },
+   {
+    "id": "i39",
+    "tab": "Growth",
+    "title": "Growth",
+    "badge": "Most popular",
+    "text": "For creators ready to grow consistently and reach US audiences.",
+    "points": [
+     "**8–12 videos a month + Shorts/Reels**",
+     "Everything in Launch",
+     "Full YouTube SEO + thumbnail strategy",
+     "30-day content calendar",
+     "Retention & CTR optimization",
+     "Monthly performance review"
+    ],
+    "word": "8–12",
+    "volume": "9–12",
+    "button": "Choose Growth",
+    "pile": 2
+   },
+   {
+    "id": "i40",
+    "tab": "Scale",
+    "title": "Scale & Monetize",
+    "badge": "",
+    "text": "For brands & serious creators focused on revenue.",
+    "points": [
+     "**Multi-platform: YT + FB + Shorts**",
+     "Everything in Growth",
+     "AI automation workflow setup",
+     "Monetization strategy & funnels",
+     "Priority turnaround",
+     "1:1 strategy consulting"
+    ],
+    "word": "YT+FB",
+    "volume": "9–12",
+    "button": "Choose Scale",
+    "pile": 3
+   }
+  ]
+ },
+ "brief": {
+  "nav": "",
+  "title": "Start your project here",
+  "text": "Answer a few quick questions and your brief is written for you. Every project is scoped after a short, free discovery chat, so there is no one-size-fits-all pricing. For a single video, a channel audit or a full rebrand, pick a custom package.",
+  "platforms": [
+   "YouTube",
+   "Facebook Page",
+   "YouTube + Facebook",
+   "Shorts / Reels / TikTok",
+   "Not sure yet — need advice"
+  ],
+  "extraPackages": [
+   "Custom / Single Project",
+   "Channel Audit"
+  ],
+  "services": [
+   "AI Video Production",
+   "Video Editing",
+   "YouTube SEO",
+   "Facebook Page Growth",
+   "Content Strategy",
+   "AI Automation",
+   "Thumbnails",
+   "Monetization"
+  ],
+  "volumes": [
+   "1–4",
+   "5–8",
+   "9–12",
+   "13+ / Daily"
+  ],
+  "nextTitle": "What happens next",
+  "next": [
+   "I review your brief",
+   "Short, free discovery chat",
+   "Custom quote and timeline",
+   "Strategy first, then production starts"
+  ]
+ },
+ "faq": {
+  "nav": "FAQ",
+  "title": "Questions, answered",
+  "items": [
+   {
+    "id": "i41",
+    "q": "Do you only edit, or do you handle strategy too?",
+    "a": "Both. Editing alone rarely grows a channel. I combine production with title/thumbnail strategy, SEO and a content plan, so each video has a clear job to do."
+   },
+   {
+    "id": "i42",
+    "q": "Can you really help me reach US audiences?",
+    "a": "That's my specialty. It comes down to topic selection, hooks in the first 30 seconds, US-English titles, pacing and SEO signals. We build the plan around US viewers from day one."
+   },
+   {
+    "id": "i43",
+    "q": "How fast is turnaround?",
+    "a": "It depends on volume and complexity. Shorts are fastest, long-form motion-graphics videos take longer. Your timeline is confirmed in the quote before we start, and Growth/Scale clients get priority."
+   },
+   {
+    "id": "i44",
+    "q": "Do I need to show my face on camera?",
+    "a": "Not necessarily. Many channels I help are faceless: AI voice/visuals, stock + motion graphics, or screen-based formats. We'll pick the format that fits you and your niche."
+   },
+   {
+    "id": "i45",
+    "q": "How is pricing structured?",
+    "a": "Pricing depends on the package (Launch, Growth, or Scale & Monetize) and the scope of your project. Every engagement is scoped after a short discovery chat, so send your brief and I'll reply with a custom quote. No hidden fees."
+   }
+  ]
+ },
+ "footer": {
+  "title": "Let's build your brand, one video at a time.",
+  "text": "Tell me where you want your channel or page to be in 90 days. I'll map the content, production and growth plan to get you there.",
+  "button": "Get a free quote",
+  "facebookButton": "Message on Facebook",
+  "copyright": "Mazahar. All rights reserved."
+ }
+}
