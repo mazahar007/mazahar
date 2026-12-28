@@ -6,7 +6,7 @@ import { renderBody, complete } from './render.js';
 const root = document.documentElement, KEY = 'mazahar-live', baked = +(root.dataset.v || 0), WAIT = 1500;
 const claude = /(^|\.)(claude\.ai|claudeusercontent\.com|anthropic\.com)$/.test(location.hostname);
 /* this host blocks players from other sites, so videos open on YouTube there */
-export const canEmbed = /^https?:$/.test(location.protocol) && !claude && location.origin !== 'null';
+export const canEmbed = /^https?:$/.test(location.protocol) && !claude && self.origin !== 'null';
 
 const shipped = () => fetch(new URL('../content/site.json', import.meta.url)).then(r => r.json()).catch(() => null);
 const show = (content, base) => {
@@ -21,13 +21,13 @@ const saved = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); ret
 const preview = () => new Promise(done => {
   const stop = setTimeout(done, 6000);
   addEventListener('message', async function got(e) {
-    if (e.source !== parent || e.origin !== location.origin || e.data?.type !== 'mazahar-content') return;
+    if (e.source !== parent || e.origin !== self.origin || e.data?.type !== 'mazahar-content') return;
     removeEventListener('message', got); clearTimeout(stop);
     try { show(e.data.content, await shipped()); } catch (err) { console.warn('Preview content could not be shown', err); }
     done();
     const at = e.data.at; if (at) requestAnimationFrame(() => document.getElementById(at)?.scrollIntoView({ behavior: 'instant' }));
   });
-  parent.postMessage({ type: 'mazahar-ready' }, location.origin === 'null' ? '*' : location.origin);
+  parent.postMessage({ type: 'mazahar-ready' }, self.origin === 'null' ? '*' : self.origin);
 });
 
 const live = async () => {
