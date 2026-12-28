@@ -65,7 +65,12 @@ export function makeWorld(THREE, { tex = {} } = {}) {
       float v=.17+.13*smoothstep(-.45,.45,al)+.05*mod(id,2.);v+=.3*(1.-smoothstep(0.,.018,best-t));
       gl_FragColor=vec4(v*1.05,v*.95,v*.9,1.);}`
   });
-  const screenMat = flat(tex.reel || null, { color: tex.reel ? '#ffffff' : '#f5ecdb' });
+  // the picture inside the lens: pixels go out exactly as filmed; zoom fits the whole frame to the window
+  const screenMat = new THREE.ShaderMaterial({
+    uniforms: { map: { value: tex.reel || null }, zoom: { value: 1 } },
+    vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'precision highp float;varying vec2 u;uniform sampler2D map;uniform float zoom;void main(){gl_FragColor=vec4(texture2D(map,clamp((u-.5)/zoom+.5,.004,.996)).rgb,1.);}'
+  });
   function movieCamera() {
     const body = box(1.25, 1.62, 2.3, M(C.cream), .2, .07);
     const g = G(body,
@@ -178,23 +183,24 @@ export function makeWorld(THREE, { tex = {} } = {}) {
 
   const stages = { hero, services, process, pile };
   Object.values(stages).forEach(s => { s.visible = false; scene.add(s); });
-  let aspect = 1, narrow = false;
-  const resize = (w, h) => { aspect = w / h; narrow = aspect < .9; camera.aspect = aspect; camera.updateProjectionMatrix(); };
+  let aspect = 1, narrow = false, vw = 1, vh = 1;
+  const resize = (w, h) => { vw = w; vh = h; aspect = w / h; narrow = aspect < .9; camera.aspect = aspect; camera.updateProjectionMatrix(); };
 
   // s = { stage, p (0..1 through the stage), t (seconds), mx, my (pointer -1..1), index, pack, since }
   function update(s) {
     for (const k in stages) stages[k].visible = k === s.stage;
     const { p = 0, t = 0, mx = 0, my = 0 } = s;
-    camera.rotation.set(0, 0, 0); camera.up.set(0, 1, 0); camera.clearViewOffset();
+    camera.rotation.set(0, 0, 0); camera.up.set(0, 1, 0); camera.clearViewOffset(); if (s.lift && s.stage !== 'hero') camera.setViewOffset(vw, vh, 0, vh * s.lift, vw, vh); // short phones: move the models up
     if (s.stage === 'hero') {
       const turn = span(p, .06, .42), dive = span(p, .4, .92), out = span(p, .02, .34), k = narrow ? .56 : clamp(aspect / 1.7, .72, 1);
-      const home = narrow ? [.62, -.55, 0] : [2.65 * k + .1, -.42, 0];
+      const home = narrow ? [.62, -.55, 0] : [2.65 * k + .1, -.2, 0];
       camRig.position.set(home[0] * (1 - turn), (home[1] + Math.sin(t * .9) * .06) * (1 - turn), 0);
       camRig.rotation.set((.12 + my * .06) * (1 - turn), (-.62 + mx * .12) * (1 - turn), .06 * (1 - turn));
       const cs = narrow ? .42 : k * .98; camRig.scale.setScalar(cs + (1 - cs) * turn);
       cam.position.y = -.05 * turn;
       const z0 = 10.5, z1 = 1.2 + .1 + .575; camera.position.set(0, 0, z0 + (z1 - z0) * (1 - Math.pow(1 - dive, 1.6)));
       iris.uniforms.open.value = .32 + .1 * Math.sin(t * .7) * (1 - turn) + .72 * span(p, .46, .74);
+      screenMat.uniforms.zoom.value = 1 + (Math.min(1, aspect * .5) - 1) * span(p, .55, .9);
       cam.userData.glassMat.opacity = .62 * (1 - span(p, .6, .78)); cam.userData.lens.rotation.z = -turn * 1.2; heroN.screen[0].rotation.z = turn * 1.2;
       (heroN.spin || []).forEach((r, i) => r.rotation.z = -t * (.5 + i * .15) - p * 9);
       loose.forEach((g, i) => { const u = g.userData, f = 1 + out * 1.7; g.visible = out < .98; const sx = narrow ? .34 : k; g.position.set(u.x * sx * f, (u.y * (narrow ? 1.05 : 1) + Math.sin(t * .8 + i * 1.7) * .09) * (1 + out * .8), u.z + out * 3.5); g.rotation.set(u.rx + my * .15 + Math.sin(t * .5 + i) * .12, u.ry + mx * .3 + t * (i === 3 ? .6 : 0) + out * 2, u.rz + Math.sin(t * .6 + i * 2) * .1); g.scale.setScalar([.52, .75, .85, .8, .95, 1][i] * (narrow ? .5 : k)); });

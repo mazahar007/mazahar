@@ -23,7 +23,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;wh
 .gl .stage-bg{display:block;position:fixed;inset:0;z-index:0;background:var(--red)}
 .gl #bgB{clip-path:circle(0 at 50% 62%)}
 .gl .word{display:flex;justify-content:center;align-items:center;position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:0;font-family:var(--big);line-height:1;color:var(--cream);white-space:nowrap;text-transform:uppercase;pointer-events:none;overflow:hidden}
-.word span{display:inline-block;will-change:transform}
+.word span{display:inline-block;flex:none;will-change:transform}
 .gl .me{display:block;position:fixed;z-index:0;left:50%;bottom:0;height:min(80vh,calc(92vw*1.84));width:auto;max-width:none;transform:translateX(-50%);will-change:transform;pointer-events:none}
 .gl #gl{display:block;position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;max-width:none;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s}
 .gl.ready #gl{opacity:1}
@@ -47,7 +47,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;wh
 
 .hero-a{max-width:min(30vw,470px)}.hero-b{display:grid;gap:18px}.hero-b p{font-size:19px;font-weight:650;line-height:1.35}
 .gl .hero .pin{display:flex;align-items:flex-end;justify-content:space-between;gap:40vw;padding-bottom:44px}
-.gl .hero-a{flex:0 1 auto;margin-right:-10vw}.gl .hero-b{max-width:330px;margin-left:-10vw}
+.gl .hero-a{flex:0 1 auto;margin-right:-10vw}.gl .hero-b{width:min(400px,29vw);margin-left:-10vw;background:var(--cream);border-radius:26px;padding:22px;box-shadow:0 8px 0 rgba(31,21,18,.22)}
+.gl .hero-b .btn{flex:1 1 auto;padding-inline:16px}
 
 /* showreel */
 .reel{background:#f5ecdb;padding:clamp(64px,8vw,120px) 0;min-height:100vh}
@@ -180,7 +181,7 @@ html:not(.gl) .packages .copy{display:grid;grid-template-columns:repeat(auto-fit
 @media(max-width:900px),(max-aspect-ratio:9/10){
   .gl .pin{padding:76px 16px 16px}
   .gl .hero .pin{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:12px;padding-bottom:16px}
-  .gl .hero-a,.gl .hero-b{margin:0;max-width:none}
+  .gl .hero-a,.gl .hero-b{margin:0;max-width:none;width:auto}
   .gl .hero-a{background:var(--cream);border-radius:22px 22px 0 0;padding:20px 20px 0;margin-bottom:-14px}
   .gl .hero-b{background:var(--cream);border-radius:0 0 22px 22px;padding:12px 20px 20px;gap:12px}
   .gl .hero-b p{font-size:16px}.gl .hero-b .btn{flex:1 1 auto;padding-inline:14px}
@@ -205,5 +206,5 @@ html:not(.gl) .packages .copy{display:grid;grid-template-columns:repeat(auto-fit
   .deck input{order:5;flex-basis:100%}
   html:not(.gl) .hero .pin{grid-template-columns:minmax(0,1fr)}.flat-me{grid-column:1;grid-row:auto;max-height:60vh}.flat-cam{width:38vw}
 }
-@media(max-height:740px) and (max-width:900px){.gl .packages article>p{display:none}.gl .packages li{font-size:15px;padding-block:1px}.gl .packages article{padding:14px 18px}}
+@media(max-height:740px) and (max-width:900px){.gl .services h2,.gl .process h2,.gl .packages h2{top:70px;font-size:14px;white-space:nowrap}.gl .cards article{padding:14px 18px;bottom:58px}.gl .cards h3{font-size:19px}.gl .cards p,.gl .cards li,.gl #steps li p{font-size:15px;line-height:1.4}.gl .cards p{margin-top:6px}.gl .cards ul{margin-top:6px}.gl .cards li{padding-block:2px}.gl #steps li{padding:6px 0}.gl #steps h3{font-size:17px}.gl .hero-a{padding-top:14px}.gl h1{font-size:23px}.gl .hero-b{gap:8px;padding-bottom:14px}.gl .hero-b .btn{min-height:46px}.gl .packages .copy{gap:8px}.gl .packages h3{font-size:20px}.gl .packages article>p{display:none}.gl .packages li{font-size:15px;padding-block:1px}.gl .packages article{padding:14px 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

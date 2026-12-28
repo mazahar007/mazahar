@@ -104,17 +104,17 @@ const start3D = async () => {
   let dpr = Math.min(devicePixelRatio || 1, small ? 1.75 : 2);
   const load = src => { const t = new THREE.TextureLoader().load(src); t.colorSpace = THREE.SRGBColorSpace; return t; };
   const here = n => new URL(n, import.meta.url).href;
-  const tex = { reel: load(here('reel-poster.webp')) };
+  const tex = { reel: load(here('reel-poster.webp')) }; tex.reel.colorSpace = THREE.NoColorSpace;
   ['discover', 'strategy', 'produce', 'grow'].forEach((n, i) => { tex['step' + i] = load(here(`step-${n}.webp`)); });
   const world = makeWorld(THREE, { tex });
-  const film3 = new THREE.VideoTexture(reel); film3.colorSpace = THREE.SRGBColorSpace;
+  const film3 = new THREE.VideoTexture(reel), screen = world.screenMat.uniforms.map;
 
   const word = $('word'), me = $('me'), bgA = $('bgA'), bgB = $('bgB');
   const sections = all('[data-stage]'), cards = all('#services article'), picks = all('#picks button'), steps = all('#steps li');
   const GROUND = { hero: '#ff5a36', process: '#8aa2ff', pile: '#ff8fb3' };
   let W = 0, H = 0, ground = '', shown = '', wordY = 0, wipe;
   const size = () => { W = canvas.clientWidth; H = canvas.clientHeight; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); world.resize(W, H); fit(); bend(); };
-  const fit = () => { if (!word.firstChild) return; word.style.fontSize = '100px'; const w = [...word.children].reduce((a, s) => a + s.offsetWidth, 0); word.style.fontSize = Math.min(100 * W * .95 / w, H * (W / H < .9 ? .26 : .42)) + 'px'; };
+  const fit = () => { if (!word.firstChild) return; word.style.fontSize = '100px'; const w = [...word.children].reduce((a, s) => a + s.offsetWidth, 0); word.style.fontSize = Math.min(100 * W * .95 / w, H * (W / H < .9 ? (H < 740 ? .2 : .26) : .42)) + 'px'; };
   const setGround = (c, swipe) => {
     if (c === ground) return; const prev = ground; ground = c; wipe?.cancel();
     if (!swipe || !prev || !bgB.animate) { bgA.style.background = c; return; }
@@ -142,8 +142,8 @@ const start3D = async () => {
     const [sec, r] = best, stage = sec.dataset.stage, goal = clamp(-r.top / Math.max(1, r.height - innerHeight));
     const k = 1 - Math.pow(.0016, dt / 1000); smooth[stage] = smooth[stage] === undefined ? goal : smooth[stage] + (goal - smooth[stage]) * Math.min(1, k * 1.4);
     const p = smooth[stage], t = now / 1000; mx += (tx - mx) * .07; my += (ty - my) * .07;
-    const tall = W / H < .9, st = { stage, p, t, mx, my };
-    if (reel.readyState >= 2 && world.screenMat.map !== film3) { world.screenMat.map = film3; world.screenMat.needsUpdate = true; }
+    const tall = W / H < .9, st = { stage, p, t, mx, my, lift: tall && H < 740 ? .055 : 0 };
+    if (reel.readyState >= 2) screen.value = film3;
     let y = 0, o = 1, x = 0;
     me.style.display = stage === 'hero' && p < .36 ? 'block' : 'none';
     if (stage === 'hero') {
@@ -163,7 +163,10 @@ const start3D = async () => {
       if (packAt < 0 && r.top < innerHeight * .4) packAt = t; st.pack = pack; st.since = packAt < 0 ? 0 : t - packAt;
       setGround(GROUND.pile); setWord(panels[pack].dataset.word, '#fff0d9'); y = (tall ? -.29 : -.2) * H;
     }
-    word.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; word.style.opacity = o;
+    // while a stage scrolls in or out, its word and models move with it
+    const ride = stage === 'hero' ? 0 : r.top > 0 ? r.top : Math.min(0, r.bottom - innerHeight);
+    canvas.style.transform = ride ? `translateY(${ride.toFixed(1)}px)` : '';
+    word.style.transform = `translate(${x.toFixed(1)}px,${(y + ride).toFixed(1)}px)`; word.style.opacity = o;
     world.update(st); renderer.render(world.scene, world.camera);
     // slow device: draw fewer pixels
     slow = slow * .95 + dt * .05; if (slow > 30 && dpr > 1 && t > 6) { dpr = Math.max(1, dpr - .35); slow = 16; size(); }
