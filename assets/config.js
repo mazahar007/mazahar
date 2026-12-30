@@ -3,7 +3,7 @@
    Never put a secret or service_role key here.
    Leave url empty and the site shows the content shipped with the code, and /admin runs in practice mode. */
 export const CONFIG = {
-  url: '',      // https://xxxxxxxx.supabase.co
-  key: '',      // the publishable (anon) key
+  url: 'https://dyupphubkqxvlxpklnim.supabase.co',
+  key: 'sb_publishable_NmBoi4sOwDORLg2tnQrJ1A_vMDmlO8j', // the publishable key, safe to show
   bucket: 'site'
 };
