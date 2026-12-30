@@ -1,0 +1,15 @@
+// Cloudflare settings. "name" must match the Worker's name in the Cloudflare dashboard.
+// No Worker script: every page and file is a static asset, which is free and unlimited on the free plan.
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "mazahar",
+  "compatibility_date": "2026-12-01",
+  // Runs before every deploy, so the dashboard needs no build command
+  "build": { "command": "node build.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true
+}

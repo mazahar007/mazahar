@@ -18,6 +18,8 @@ const links = all('a', menu), targets = links.map(a => $(a.hash.slice(1)));
 /* ---------- headline audio and showreel ---------- */
 const spare = (tag, id) => $(id) || Object.assign(document.createElement(tag), { id });
 const reel = spare('video', 'reel'), voice = $('voice'), track = $('voiceAudio'), seek = spare('input', 'seek'), playB = spare('button', 'play'), soundB = spare('button', 'sound'), clock = spare('span', 'clock'), hasReel = !!$('reel');
+/* Safari refuses a film from a host that can't send it in parts, so on an error the whole file is fetched once and played from memory */
+for (const m of [reel, track]) m.addEventListener('error', async () => { const src = m.getAttribute('src'); if (!src || src.startsWith('blob:') || m.dataset.whole) return; m.dataset.whole = 1; try { const r = await fetch(src); if (!r.ok) return; const go = m === track || !m.paused || m.autoplay; m.src = URL.createObjectURL(await r.blob()); if (go) m.play().catch(() => {}); } catch { /* the poster stays */ } });
 let stopped = !root.classList.contains('gl'), reelSeen = false, lensOpen = false, whole;
 const mmss = s => '0:' + String(Math.floor(s)).padStart(2, '0');
 const showReel = () => { playB.textContent = reel.paused ? 'Play' : 'Pause'; soundB.textContent = reel.muted ? 'Turn sound on' : 'Turn sound off'; soundB.setAttribute('aria-pressed', !reel.muted); };

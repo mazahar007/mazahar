@@ -218,23 +218,23 @@ ${img(c.hero?.photo || {}, ' class="me" id="me" aria-hidden="true"', '') || '<im
 </footer>`;
 }
 
-const absolute = (c, i) => { const m = media(i); return /^https:/.test(m) ? m : m && !/^(data|blob):/.test(m) ? String(c.seo?.url || '').replace(/\/$/, '') + '/' + m.replace(/^\//, '') : ''; };
+const absolute = (c, i) => { const m = media(i); return /^https:/.test(m) ? m : m && c.seo?.url && !/^(data|blob):/.test(m) ? String(c.seo?.url || '').replace(/\/$/, '') + '/' + m.replace(/^\//, '') : ''; };
 /* title, description and share card */
 export function renderHead(c) {
   const s = c.seo || {}, share = esc(absolute(c, s.shareImage)), u = esc(href(s.url));
-  const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: s.title, url: s.url, image: absolute(c, s.shareImage) || undefined, email: c.contact?.email, sameAs: [c.contact?.facebook, ...list(c.channels?.items).map(x => x.url), ...list(c.contact?.links).map(x => x.url)].map(href).filter(Boolean), description: s.description, areaServed: 'Worldwide', serviceType: list(c.services?.items).map(x => x.title) };
+  const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: s.title, url: href(s.url) || undefined, image: absolute(c, s.shareImage) || undefined, email: c.contact?.email, sameAs: [c.contact?.facebook, ...list(c.channels?.items).map(x => x.url), ...list(c.contact?.links).map(x => x.url)].map(href).filter(Boolean), description: s.description, areaServed: 'Worldwide', serviceType: list(c.services?.items).map(x => x.title) };
   return `<title>${esc(s.title)}</title>
 <meta name="description" content="${esc(s.description)}">
-<link rel="canonical" href="${u}">
-<meta property="og:title" content="${esc(s.title)}">
-<meta property="og:description" content="${esc(s.shareText || s.description)}">
-<meta property="og:image" content="${share}">
+${u ? `<link rel="canonical" href="${u}">
 <meta property="og:url" content="${u}">
-<meta property="og:type" content="website">
+` : ''}<meta property="og:title" content="${esc(s.title)}">
+<meta property="og:description" content="${esc(s.shareText || s.description)}">
+${share ? `<meta property="og:image" content="${share}">
+<meta name="twitter:image" content="${share}">
+` : ''}<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(s.title)}">
 <meta name="twitter:description" content="${esc(s.shareText || s.description)}">
-<meta name="twitter:image" content="${share}">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
 }
 

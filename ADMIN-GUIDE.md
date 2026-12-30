@@ -13,8 +13,22 @@
 1. **নিজের লগইন বানান।** supabase.com এ ঢুকে `mazahar-portfolio` খুলুন। Authentication > Users > Add user > Create new user চাপুন। নিজের পছন্দের ইমেইল আর একটা নতুন শক্ত পাসওয়ার্ড দিন, Auto Confirm User চালু রাখুন।
 2. **নিজেকে এডমিন করুন।** SQL Editor এ `supabase/add-admin.sql` এর লেখা পেস্ট করুন, `YOUR-EMAIL-HERE` এর জায়গায় ওই ইমেইল লিখে Run চাপুন। `admin added` দেখাবে। Claude-কে শুধু ইমেইলটা জানালে সে-ও এটা করে দিতে পারে। পাসওয়ার্ড কাউকে দেবেন না।
 3. **বাইরের সাইন আপ বন্ধ করুন।** Authentication > Sign In / Providers এ Allow new users to sign up বন্ধ করুন। কেউ একাউন্ট খুললেও কিছু বদলাতে পারবে না, তবু বন্ধ রাখা ভালো।
-4. **সাইট লাইভ করুন।** কোড মূল ব্রাঞ্চে গেলে Vercel নতুন সাইট তুলে দেবে।
-5. **চাইলে: Google-এর জন্য।** Vercel > Settings > Git > Deploy Hooks এ একটা হুক বানিয়ে লিংকটা এডমিনের "সেটিংস ও লগআউট" পাতায় বসান। তখন প্রতিবার পাবলিশের পর Google-ও নতুন লেখাটা পাবে।
+4. **সাইট Cloudflare-এ তুলুন।** নিচের "Cloudflare-এ চালু করা" অংশ দেখুন।
+
+## Cloudflare-এ চালু করা
+
+শুরুর আগে 3D কোডটা GitHub-এর `main` ব্রাঞ্চে থাকতে হবে।
+
+1. Cloudflare > **Workers & Pages** > **Create application** > **GitHub** > `mazahar007/mazahar` বাছুন।
+2. Project name দিন `mazahar` (ঠিক এই নাম)। Production branch `main`।
+3. Build command `npm run build`, Deploy command `npx wrangler deploy`। তারপর **Save and Deploy** চাপুন।
+4. সাইট খুলবে `https://mazahar.<আপনার-subdomain>.workers.dev` ঠিকানায়। `/admin` খুলে লগইন করে দেখুন।
+5. **ঠিকানা বসান।** `assets/config.js`-এর `site` ঘরে ওই ঠিকানা (বা নিজের ডোমেইন) লিখুন। সাইটের ঠিকানা শুধু এই এক জায়গায় থাকে। এটা না দিলে সাইট চলে, কিন্তু Facebook-এ শেয়ারের ছবি আর Google-এর canonical লিংক থাকে না।
+6. **নিজের ডোমেইন থাকলে:** Worker > Settings > Domains & Routes > Add > Custom Domain।
+7. **Google-এর জন্য।** Worker > Settings > Builds > Deploy Hooks এ নাম দিন, ব্রাঞ্চ `main` বাছুন, Create চাপুন। লিংকটা এডমিনের "সেটিংস ও লগআউট" পাতায় বসান, কাউকে দেবেন না। তখন প্রতিবার পাবলিশের পর Google-ও নতুন লেখাটা পাবে।
+8. সব ঠিক থাকলে Vercel-এর পুরনো প্রজেক্টটা সরাতে পারেন।
+
+`main` ছাড়া অন্য ব্রাঞ্চের কপি Google-এ যায় না।
 
 নতুন করে অন্য কোথাও বসাতে হলে `supabase/setup.sql` একবার চালালেই ডেটাবেস তৈরি হয়।
 

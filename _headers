@@ -1,0 +1,23 @@
+# Response headers on Cloudflare (vercel.json holds the same for Vercel)
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/admin
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/assets/*.webp
+  Cache-Control: public, max-age=86400
+
+/assets/*.mp4
+  Cache-Control: public, max-age=86400
+
+/assets/three-r160.module.min.js
+  Cache-Control: public, max-age=31536000, immutable
